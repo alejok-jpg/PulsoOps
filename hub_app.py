@@ -56,6 +56,15 @@ def render_login(users: dict):
             if submitted:
                 user_data = users.get(username)
                 if user_data and hash_password(password) == user_data["password_hash"]:
+                    expires_at = user_data.get("expires_at")
+                    if expires_at:
+                        try: 
+                            if date.today()> date.fromisoformat(expires_at):
+                                st.error("Tu acceso de prueba ha vencido. Contactá a PulsoOps para renovarlo.")
+                                return
+                        except ValueError:
+                            st.error("Error en la configuración de vencimiento de la cuenta.")
+                            return
                     st.session_state["auth_user"] = {
                         "username": username,
                         "client_name": user_data.get("client_name", username),
