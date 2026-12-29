@@ -15,6 +15,7 @@ MODULE_LABELS = {
     "consolidador": "📊 Pack 1: Consolidador & Auditor Excel",
     "tablero_kpis": "📈 Pack 2: Tablero de KPIs",
     "calendarios": "📅 Pack 3: Generador de Calendarios",
+    "proyectos" : "📋 Pack 4: Gestión de Proyectos",
 }
 
 
@@ -109,6 +110,8 @@ def main():
         render_tablero_kpis(user["client_name"])
     elif selected_module == "calendarios":
         render_calendarios(user["client_name"])
+    elif selected_module == "proyectos":
+        render_proyectos(user["client_name"])
 
 
 if __name__ == "__main__":
