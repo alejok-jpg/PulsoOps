@@ -1,4 +1,4 @@
-import hashlib
+﻿import hashlib
 import streamlit as st
 from pack1_consolidador import render_consolidador
 from pack2_tableros import render_tablero_kpis
@@ -36,7 +36,7 @@ def load_users() -> dict:
         "demo": {
             "password_hash": hash_password("demo123"),
             "client_name": "PulsoOps Demo",
-            "allowed_modules": ["consolidador", "tablero_kpis", "calendarios"],
+            "allowed_modules": ["consolidador", "tablero_kpis", "calendarios", "proyectos"],
         }
     }
 
