@@ -3,6 +3,7 @@ import streamlit as st
 from pack1_consolidador import render_consolidador
 from pack2_tableros import render_tablero_kpis
 from pack3_calendarios import render_calendarios
+from pack4_proyectos import render_proyectos
 
 st.set_page_config(
     page_title="PulsoOps | Centro de Automatización",
